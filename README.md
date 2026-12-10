@@ -53,4 +53,8 @@ Serve this folder with any static HTTP server or publish it as a static site. Op
 - Never run generated code with unrestricted host access.
 - Use per-project sandbox isolation, resource quotas and short-lived preview sessions.
 - Keep production AETHER separate from AI-modified development copies.
-\n\n## Development backend\n\nSee [server/README.md](server/README.md). The service intentionally binds to loopback only until authentication and an isolated runner are implemented. The default model is `ollama/qwen3-coder:30b`; choose a smaller model if your host cannot run it.\n
+
+
+## Development backend
+
+See [server/README.md](server/README.md). The service intentionally binds to loopback only until authentication and an isolated runner are implemented. The default model is `ollama/qwen3-coder:30b`; choose a smaller model if your host cannot run it.
