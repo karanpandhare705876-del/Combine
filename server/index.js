@@ -78,10 +78,7 @@ app.post("/api/agent/run", async (req, res) => {
       model,
       providers: {
         ollama: {
-          name: "Ollama",
-          npm: "@ai-sdk/openai-compatible",
-          options: { baseURL: ollamaHost.replace(/\/$/, "") + "/v1" },
-          models: { [model.replace(/^ollama\//, "")]: { name: model.replace(/^ollama\//, "") } }
+          settings: { baseURL: ollamaHost.replace(/\/$/, "") + "/v1" }
         }
       }
     };
