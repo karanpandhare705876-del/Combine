@@ -29,7 +29,7 @@
     <div class="tiny muted">AETHER • Mobile-first build</div>
   </aside>
   <main>
-    <div class="top"><span class="muted tiny">UNIVERSAL CREATION STUDIO</span><span class="status"><i class="dot"></i> Local preview ready</span></div>
+    <div class="top"><span class="muted tiny">UNIVERSAL CREATION STUDIO</span><span class="status" id="backendStatus"><i class="dot"></i> Checking AETHER agent…</span></div>
     <section class="panel hero">
       <h1>Turn an idea into <span class="gradient">something real.</span></h1>
       <div class="muted">Describe the game or app. AETHER's creation agent will plan, build, test and launch it.</div>
@@ -41,7 +41,7 @@
     </section>
     <section class="workspace">
       <div class="panel file-panel"><div class="panel-head"><span>Project files</span><span class="tiny muted" id="fileCount">0 files</span></div><div id="fileList" class="muted tiny">Your generated files will appear here.</div><div class="section-label" style="margin-top:20px">Build activity</div><div class="log" id="activity">Waiting for your instruction…</div></div>
-      <div class="panel"><div class="panel-head"><span>Live preview</span><button class="secondary tiny" id="restartBtn">↻ Restart</button></div><div class="preview"><div class="preview-top"><span id="previewTitle">Your app will appear here</span><span>PHONE PREVIEW</span></div><div class="preview-inner" id="preview"><div class="empty"><div style="font-size:34px">◈</div><strong>Ready when you are</strong><p class="tiny">Create a project to see it running here. No separate code editor needed.</p></div></div></div><div class="note" style="margin-top:12px">Prototype mode: this build demonstrates the mobile studio and playable template flow. The full AI agent, cloud file system, secure execution sandbox and real test runner still need backend integration.</div></div>
+      <div class="panel"><div class="panel-head"><span>Live preview</span><button class="secondary tiny" id="restartBtn">↻ Restart</button></div><div class="preview"><div class="preview-top"><span id="previewTitle">Your app will appear here</span><span>PHONE PREVIEW</span></div><div class="preview-inner" id="preview"><div class="empty"><div style="font-size:34px">◈</div><strong>Ready when you are</strong><p class="tiny">Create a project to see it running here. No separate code editor needed.</p></div></div></div><div class="note" style="margin-top:12px">OpenCode + Ollama agent integration is being connected. Generated files are saved in a project workspace; secure code execution and live preview are not enabled until the isolated runner is added.</div></div>
     </section>
   </main>
 </div>
@@ -49,7 +49,7 @@
 const $=id=>document.getElementById(id);let currentGame=null;
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('prompt').value=b.dataset.prompt}));
 function setActivity(lines){$('activity').textContent=lines.join('\n')}
-function setFiles(names){$('fileList').innerHTML=names.map(n=>'<div class="file">▤ '+n+'</div>').join('');$('fileCount').textContent=names.length+' files'}
+function setFiles(names){const list=$('fileList');list.replaceChildren();names.forEach(n=>{const row=document.createElement('div');row.className='file';row.textContent='▤ '+n;list.appendChild(row)});$('fileCount').textContent=names.length+' files'}
 function makeGame(kind){
   const title=kind==='space'?'STAR DODGER':'MINI RACER';
   $('projectName').textContent=title;$('previewTitle').textContent=title+' • Running';
@@ -65,8 +65,12 @@ function makeGame(kind){
   function move(d){x=Math.max(25,Math.min(535,x+d*25))}function action(){y=kind==='space'?Math.max(50,y-35):Math.max(70,y-42);setTimeout(()=>y=245,240)}
   $('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('jump').onclick=action;c.onclick=e=>{const r=c.getBoundingClientRect();move(e.clientX<r.left+r.width/2?-1:1)};draw();currentGame={restart:()=>{running=false;makeGame(kind)}};
 }
-function build(){const p=$('prompt').value.trim();if(!p){$('prompt').focus();return}const space=/space|shooter|rocket/i.test(p);const kind=space?'space':'racing';setActivity(['1/5 Understanding request…','2/5 Preparing starter project…','3/5 Creating demo game files…','4/5 Starting mobile preview…','5/5 Ready — prototype template running.']);makeGame(kind)}
-$('buildBtn').addEventListener('click',build);$('restartBtn').addEventListener('click',()=>currentGame?.restart());if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let activeProjectId=null;
+function readableResult(value){if(typeof value==='string')return value;if(value?.parts?.length)return value.parts.map(p=>p.text||'').filter(Boolean).join('\\n');if(value?.message?.parts?.length)return value.message.parts.map(p=>p.text||'').filter(Boolean).join('\\n');return JSON.stringify(value,null,2)}
+async function checkBackend(){try{const r=await fetch('/api/health');if(!r.ok)throw new Error('Backend unavailable');const h=await r.json();$('backendStatus').innerHTML='<i class="dot"></i> '+h.agent+' • '+h.provider;$('previewTitle').textContent='Agent connected • Runtime preview pending';}catch{$('backendStatus').innerHTML='<i class="dot" style="background:#e4b65b"></i> Backend not connected';}}
+async function build(){const p=$('prompt').value.trim();if(!p){$('prompt').focus();return}const btn=$('buildBtn');btn.disabled=true;btn.textContent='Working…';activeProjectId=activeProjectId||('project-'+Date.now().toString(36));$('projectName').textContent=activeProjectId;setActivity(['Connecting to AETHER backend…','Sending task to OpenCode coding agent…','Ollama model will plan and edit files in the project workspace.']);$('previewTitle').textContent='Project files are being generated';$('preview').innerHTML='<div class="empty"><strong>AI agent is working…</strong><p class="tiny">The live runtime preview will be available after the secure runner is integrated.</p></div>';try{const response=await fetch('/api/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({projectId:activeProjectId,prompt:p})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Agent request failed');setFiles(data.files||[]);const summary=readableResult(data.result);setActivity(['OpenCode session: '+data.sessionID,'Files in workspace: '+(data.files||[]).length,'Agent result:',summary.slice(0,5000)||'Task completed.','Runtime execution is not yet isolated; preview is disabled.']);$('previewTitle').textContent='Files created • Preview runner pending';$('preview').innerHTML='<div class="empty"><div style="font-size:34px">✓</div><strong>Agent response received</strong><p class="tiny">Your project files are saved. A secure runner is the next integration step before these files can be executed here.</p></div>';}catch(error){setActivity(['Could not reach the AETHER agent backend.',String(error.message||error),'Start the backend and Ollama, then reload this page.']);$('previewTitle').textContent='Backend connection required';$('preview').innerHTML='<div class="empty"><strong>Agent unavailable</strong><p class="tiny">This PWA must be served by the AETHER Node.js backend, not as a static GitHub Pages site.</p></div>';}finally{btn.disabled=false;btn.textContent='✦ Create project';}}
+
+$('buildBtn').addEventListener('click',build);$('restartBtn').addEventListener('click',()=>currentGame?.restart());checkBackend();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
