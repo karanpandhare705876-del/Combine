@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="AETHER — create apps and games from natural-language instructions.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>AETHER Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d18;--panel:#101827;--panel2:#151f31;--line:#26344b;--text:#edf3ff;--muted:#92a3bd;--blue:#6ba8ff;--cyan:#55dfd0;--good:#55d6a0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#172b4b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,textarea{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;min-height:100vh}
+    aside,.panel{background:rgba(16,24,39,.94);border:1px solid var(--line);border-radius:18px}.side{padding:18px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.12em}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#6ba8ff,#55dfd0);display:grid;place-items:center;color:#08101d;font-weight:900}
+    .muted{color:var(--muted)}.tiny{font-size:12px}.section-label{font-size:11px;color:#8093ae;letter-spacing:.13em;text-transform:uppercase;margin:8px 0}.nav,.file{padding:10px 11px;border-radius:10px;color:#c5d2e5}.nav.active{background:#1b2d48;color:#fff}.project{padding:12px;background:#0c1422;border:1px solid var(--line);border-radius:12px}.project strong{display:block;margin-bottom:3px}
+    main{display:flex;flex-direction:column;gap:14px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;padding:7px 4px}.status{font-size:12px;color:var(--good);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+    .hero{padding:22px 22px 18px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.1;margin:0 0 9px}.gradient{background:linear-gradient(90deg,#8dbbff,#65e4d6);-webkit-background-clip:text;background-clip:text;color:transparent}.promptbox{margin-top:20px;background:#0a1220;border:1px solid #344763;border-radius:15px;padding:12px}.promptbox textarea{width:100%;min-height:92px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text)}.prompt-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.primary{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#6ba8ff,#55dfd0);color:#07101b;font-weight:800}.secondary{border:1px solid var(--line);background:#142035;color:var(--text);padding:9px 12px;border-radius:10px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--line);background:#111c2d;color:#b8c8df;border-radius:99px;padding:7px 10px;font-size:12px}
+    .workspace{display:grid;grid-template-columns:minmax(160px,.7fr) minmax(0,1.5fr);gap:14px}.panel{padding:15px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}.file{font-size:13px;padding:8px}.file.active{background:#1b2d48;color:#fff}.preview{background:#080d16;border:1px solid #27364e;border-radius:13px;min-height:280px;overflow:hidden}.preview-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #26344b;color:var(--muted);font-size:12px}.preview-inner{padding:12px;min-height:235px;display:grid;place-items:center}.empty{text-align:center;color:var(--muted);max-width:320px}.game-wrap{width:100%;max-width:560px}.game-wrap canvas{width:100%;display:block;background:#101c2c;border-radius:10px;touch-action:manipulation}.game-controls{display:flex;justify-content:center;gap:12px;margin-top:10px}.game-controls button{min-width:72px;padding:12px;border:1px solid #39506d;border-radius:12px;background:#182943;color:white}
+    .log{font:12px/1.6 ui-monospace,monospace;color:#b4c6dc;white-space:pre-wrap;background:#0a1220;border-radius:11px;padding:12px;min-height:68px}.note{border-left:3px solid #e4b65b;padding:9px 12px;background:#211c12;color:#e8d5aa;border-radius:0 9px 9px 0;font-size:12px}
+    @media(max-width:760px){.app{display:flex;flex-direction:column;padding:10px}.side{padding:12px;gap:10px}.side .navlist,.side .project-list{display:none}.side{flex-direction:row;align-items:center;justify-content:space-between}.workspace{grid-template-columns:1fr}.file-panel{display:none}.hero{padding:18px}.top{padding:4px}.preview{min-height:260px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark">A</span>AETHER</div>
+    <div class="navlist"><div class="section-label">Workspace</div><div class="nav active">✦ Create</div><div class="nav">▦ My projects</div><div class="nav">◉ Runs & tests</div><div class="nav">⚙ Settings</div></div>
+    <div class="project-list"><div class="section-label">Current project</div><div class="project"><strong id="projectName">Untitled project</strong><span class="tiny muted">Browser preview workspace</span></div></div>
+    <div class="tiny muted">AETHER • Mobile-first build</div>
+  </aside>
+  <main>
+    <div class="top"><span class="muted tiny">UNIVERSAL CREATION STUDIO</span><span class="status"><i class="dot"></i> Local preview ready</span></div>
+    <section class="panel hero">
+      <h1>Turn an idea into <span class="gradient">something real.</span></h1>
+      <div class="muted">Describe the game or app. AETHER's creation agent will plan, build, test and launch it.</div>
+      <div class="promptbox">
+        <textarea id="prompt" placeholder="Example: Create a mobile-friendly space shooter game with touch controls, enemies, score and restart button..."></textarea>
+        <div class="prompt-actions"><span class="tiny muted">Describe what you want in your own words.</span><button class="primary" id="buildBtn">✦ Create project</button></div>
+      </div>
+      <div class="chips"><button class="chip" data-prompt="Create a simple 2D car racing game with touch controls and score.">🏎 Racing game</button><button class="chip" data-prompt="Create a space shooter game with touch controls, enemies and score.">🚀 Space game</button><button class="chip" data-prompt="Create a personal portfolio website with projects and contact section.">🌐 Portfolio</button></div>
+    </section>
+    <section class="workspace">
+      <div class="panel file-panel"><div class="panel-head"><span>Project files</span><span class="tiny muted" id="fileCount">0 files</span></div><div id="fileList" class="muted tiny">Your generated files will appear here.</div><div class="section-label" style="margin-top:20px">Build activity</div><div class="log" id="activity">Waiting for your instruction…</div></div>
+      <div class="panel"><div class="panel-head"><span>Live preview</span><button class="secondary tiny" id="restartBtn">↻ Restart</button></div><div class="preview"><div class="preview-top"><span id="previewTitle">Your app will appear here</span><span>PHONE PREVIEW</span></div><div class="preview-inner" id="preview"><div class="empty"><div style="font-size:34px">◈</div><strong>Ready when you are</strong><p class="tiny">Create a project to see it running here. No separate code editor needed.</p></div></div></div><div class="note" style="margin-top:12px">Prototype mode: this build demonstrates the mobile studio and playable template flow. The full AI agent, cloud file system, secure execution sandbox and real test runner still need backend integration.</div></div>
+    </section>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);let currentGame=null;
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('prompt').value=b.dataset.prompt}));
+function setActivity(lines){$('activity').textContent=lines.join('\n')}
+function setFiles(names){$('fileList').innerHTML=names.map(n=>'<div class="file">▤ '+n+'</div>').join('');$('fileCount').textContent=names.length+' files'}
+function makeGame(kind){
+  const title=kind==='space'?'STAR DODGER':'MINI RACER';
+  $('projectName').textContent=title;$('previewTitle').textContent=title+' • Running';
+  setFiles(['index.html','src/game.js','src/style.css','README.md']);
+  $('preview').innerHTML='<div class="game-wrap"><div style="display:flex;justify-content:space-between;margin:0 2px 8px"><b>'+title+'</b><span class="tiny muted">Score: <b id="score">0</b></span></div><canvas id="game" width="560" height="300" aria-label="Playable mini game"></canvas><div class="game-controls"><button id="left">◀ Left</button><button id="jump">● Action</button><button id="right">Right ▶</button></div><p class="tiny muted" style="text-align:center">Use buttons or tap the game area. Press Restart to play again.</p></div>';
+  const c=$('game'),ctx=c.getContext('2d');let x=kind==='space'?270:270,y=245,score=0,obstacles=[],running=true,frame=0;
+  function draw(){if(!running)return;frame++;ctx.clearRect(0,0,560,300);ctx.fillStyle='#0b1728';ctx.fillRect(0,0,560,300);ctx.strokeStyle='#263d5b';for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*80,0);ctx.lineTo(i*80,300);ctx.stroke()}
+    if(frame%48===0)obstacles.push({x:Math.random()*510,y:-24});obstacles.forEach(o=>o.y+=kind==='space'?3.4:4);obstacles=obstacles.filter(o=>o.y<330);
+    ctx.fillStyle=kind==='space'?'#6be4d7':'#6ba8ff';ctx.beginPath();if(kind==='space'){ctx.moveTo(x+10,y-14);ctx.lineTo(x+24,y+15);ctx.lineTo(x-4,y+15)}else{ctx.roundRect(x-15,y-18,30,36,7)}ctx.fill();
+    ctx.fillStyle='#ffbd69';obstacles.forEach(o=>{ctx.beginPath();ctx.arc(o.x,o.y,kind==='space'?10:13,0,Math.PI*2);ctx.fill()});
+    if(obstacles.some(o=>Math.hypot(o.x-x,o.y-y)<24)){running=false;ctx.fillStyle='white';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('GAME OVER',280,145);ctx.font='15px system-ui';ctx.fillText('Tap Restart to play again',280,174);return}
+    score++;$('score').textContent=Math.floor(score/8);requestAnimationFrame(draw)}
+  function move(d){x=Math.max(25,Math.min(535,x+d*25))}function action(){y=kind==='space'?Math.max(50,y-35):Math.max(70,y-42);setTimeout(()=>y=245,240)}
+  $('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('jump').onclick=action;c.onclick=e=>{const r=c.getBoundingClientRect();move(e.clientX<r.left+r.width/2?-1:1)};draw();currentGame={restart:()=>{running=false;makeGame(kind)}};
+}
+function build(){const p=$('prompt').value.trim();if(!p){$('prompt').focus();return}const space=/space|shooter|rocket/i.test(p);const kind=space?'space':'racing';setActivity(['1/5 Understanding request…','2/5 Preparing starter project…','3/5 Creating demo game files…','4/5 Starting mobile preview…','5/5 Ready — prototype template running.']);makeGame(kind)}
+$('buildBtn').addEventListener('click',build);$('restartBtn').addEventListener('click',()=>currentGame?.restart());if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
