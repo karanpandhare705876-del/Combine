@@ -1,0 +1,9 @@
+{
+  "name": "AETHER Universal Creation Studio",
+  "short_name": "AETHER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "Create and preview games and apps from your mobile browser."
+}
