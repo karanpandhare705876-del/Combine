@@ -2,7 +2,15 @@
 
 A mobile-first, installable PWA prototype for creating and previewing small browser games and apps without opening a separate code editor.
 
-## Current prototype
+## Current implementation
+
+- Mobile-first PWA interface and playable static demo.
+- OpenCode SDK dependency and Node.js backend scaffold.
+- Ollama provider configuration with a Qwen3-Coder default model.
+- Project-scoped workspace creation and OpenCode session/prompt API.
+- PWA prompt now calls the backend when served by the Node.js service.
+
+## Current implementation boundary
 
 - Responsive mobile-first studio interface.
 - Natural-language prompt input and starter templates.
@@ -12,7 +20,7 @@ A mobile-first, installable PWA prototype for creating and previewing small brow
 
 ## Important status
 
-This repository currently contains a **front-end prototype**, not the complete autonomous AI coding platform. The demo uses built-in starter templates; it does not yet call Ollama/OpenCode, create arbitrary server-side project files, execute untrusted code, or run a cloud test pipeline. The visible build activity is a prototype flow, not a claim that an AI model has completed those operations.
+This repository now contains a **PWA plus an initial OpenCode/Ollama backend integration scaffold**. The backend can create project workspaces and send coding tasks to OpenCode sessions. It has not yet been installed, run against a live Ollama model, or verified end-to-end. Secure isolated execution, real automated tests, hosted multi-user authentication, live preview serving and APK packaging are not implemented yet.
 
 ## Target architecture
 
@@ -45,3 +53,4 @@ Serve this folder with any static HTTP server or publish it as a static site. Op
 - Never run generated code with unrestricted host access.
 - Use per-project sandbox isolation, resource quotas and short-lived preview sessions.
 - Keep production AETHER separate from AI-modified development copies.
+\n\n## Development backend\n\nSee [server/README.md](server/README.md). The service intentionally binds to loopback only until authentication and an isolated runner are implemented. The default model is `ollama/qwen3-coder:30b`; choose a smaller model if your host cannot run it.\n
