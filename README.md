@@ -45,7 +45,7 @@ OpenCode SDK and Ollama are integrated as the initial agent/model layer. Monaco 
 
 ## Run
 
-Serve this folder with any static HTTP server or publish it as a static site. Open it in a mobile browser and use Add to Home Screen if available.
+For the static UI shell, use any static HTTP server or GitHub Pages. To use the real OpenCode/Ollama agent, follow [server/README.md](server/README.md), install Node.js dependencies, start Ollama, run `npm start`, and open `http://127.0.0.1:8787`. GitHub Pages alone does not host the backend.
 
 ## Security rules
 
