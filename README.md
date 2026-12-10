@@ -41,7 +41,7 @@ This repository now contains a **PWA plus an initial OpenCode/Ollama backend int
 - Eclipse Theia or Monaco-based editor components for the future IDE.
 - Container-based isolated runners for execution.
 
-These are architecture candidates, not integrated dependencies in this prototype.
+OpenCode SDK and Ollama are integrated as the initial agent/model layer. Monaco or CodeMirror and a container runner remain candidates for the next IDE/runtime milestones.
 
 ## Run
 
